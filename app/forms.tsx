@@ -32,13 +32,13 @@ export function Accounts({data,scope,save}:{data:Workspace,scope:Scope,save:(d:W
   }}>
     <h2 id="dialog-title">Brands & channels</h2>
     <p>A brand groups related accounts. Add one channel per account. No login needed.</p>
-    <label>Choose a brand<select value={brand} onChange={e=>{pick(e.target.value);edit('');warn('')}}>
+    <label>Choose a brand<select aria-label="Choose a brand" value={brand} onChange={e=>{pick(e.target.value);edit('');warn('')}}>
       {data.brands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
-      <option value="">＋ New brand</option>
+      <option value="">+ New brand</option>
     </select></label>
     <label>Brand name<input key={brand} name="brandName" required maxLength={60} placeholder="Mythology" defaultValue={data.brands.find(b=>b.id===brand)?.name}/></label>
     {existing.length>0&&<label>Channel to manage<select value={editing} onChange={e=>{edit(e.target.value);warn('')}}>
-      <option value="">＋ New channel</option>
+      <option value="">+ New channel</option>
       {existing.map(c=><option key={c.id} value={c.id}>{describe(c)}</option>)}
     </select></label>}
     <div key={brand+':'+editing}>
@@ -121,7 +121,7 @@ export function Details({video:p,channels,brand,scope,update}:{
       if(!note)return alert('Enter an observation.')
       update({...p,decision:String(f.get('decision')),note},'Lesson saved in Experiments.')
     }}>
-      <label>Decision<select name="decision" defaultValue="Inconclusive">{outcomes.slice(1).map(d=><option key={d}>{d}</option>)}</select></label>
+      <label>Decision<select aria-label="Decision" name="decision" defaultValue="Inconclusive">{outcomes.slice(1).map(d=><option key={d}>{d}</option>)}</select></label>
       <label>What did you learn?<textarea name="note" required maxLength={500}/></label>
       <button className="primary">Save lesson</button>
     </form>}

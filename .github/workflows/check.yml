@@ -32,6 +32,7 @@ jobs:
             Project.png
             package-lock.json
       - run: npm run build
+        if: always()
   database:
     runs-on: ubuntu-24.04
     services:

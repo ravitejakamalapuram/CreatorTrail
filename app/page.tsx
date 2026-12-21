@@ -99,7 +99,7 @@ export default function Studio(){
   function reason(p:Video){
     if(p.stage<3)return stages[p.stage]+' in progress'
     const due=pending(p,channel)
-    if(due.length)return 'Ready for '+due.map(id=>channels.get(id)!.name).join(', ')
+    if(due.length)return 'Ready for '+due.map(id=>{const c=channels.get(id)!;return c.name===c.platform?c.name:c.platform+" · "+c.name}).join(', ')
     if(needsReview(p))return 'All posts logged. Review your experiment.'
     return channel?'Posted on this channel':'All posts logged'
   }
@@ -126,14 +126,14 @@ export default function Studio(){
       <header><div><small>{demo?'SAMPLE DATA':'MY WORKSPACE'} · MANUAL TRACKING</small>
         <h1>{tab===0?'Today’s plan':tabs[tab]}</h1></div>
         <button className="primary" onClick={()=>show(available.length?'create':'accounts')}>
-          ＋ {available.length?'New project':'Add channel'}</button>
+          + {available.length?'New project':'Add channel'}</button>
       </header>
       <div className="filters">
-        <label>Brand<select value={brand} onChange={e=>save(data,{brand:e.target.value,channel:''})}>
+        <label>Brand<select aria-label="Brand" value={brand} onChange={e=>save(data,{brand:e.target.value,channel:''})}>
           <option value="">All brands</option>
           {data.brands.map(b=><option key={b.id} value={b.id}>{b.name}</option>)}
         </select></label>
-        <label>Channel<select value={channel} onChange={e=>save(data,{brand,channel:e.target.value})}>
+        <label>Channel<select aria-label="Channel" value={channel} onChange={e=>save(data,{brand,channel:e.target.value})}>
           <option value="">All channels</option>
           {available.map(c=><option key={c.id} value={c.id}>{account(c)}</option>)}
         </select></label>

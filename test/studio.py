@@ -57,7 +57,7 @@ with sync_playwright() as pw:
     click('Manage')
     p.fill('[name=account]','Shorts')
     click('Add channel')
-    click('＋ New project')
+    click('+ New project')
     expect(p.locator('input:checked')).to_have_count(1)
     p.fill('[name=title]','New short')
     click('Create project')
