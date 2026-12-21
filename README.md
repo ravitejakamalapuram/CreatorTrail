@@ -3,7 +3,19 @@ Plan the next video, track where it went and remember what to try next.
 
 [Execution blueprint and acceptance criteria](docs/BLUEPRINT.md) · [Architecture, contracts and operations](docs/ENGINEERING.md) · [Checks](../../actions)
 
-## Try the offline pilot
+## Start here — channel workspace
+Use the latest green [Pilot checks](https://github.com/ravitejakamalapuram/CreatorTrail/actions/workflows/check.yml) run. Download its **studio** artifact, unzip it and open CreatorTrail-Studio.html in Chrome. No installation or login required for the preview.
+
+1. Select **Mythology** and **Instagram · @epictales**. The Hanuman video still needs its Instagram post. Switch to **YouTube · Epic Tales** and open **Projects** to see its existing YouTube post.
+2. Return to Instagram, open **Log post** and confirm the matching account only after publishing elsewhere. This updates the local record. You can undo the log from the project before saving an experiment decision.
+3. Go to **All channels** to see the brand. Select **All brands** to reset both filters. The same selection follows you through Today, Projects, Experiments and Costs.
+4. For your own studio, use **Start empty** after exporting any work you want to keep. Choose a brand name and add your first channel. Use **Manage** to add or rename channels. Multiple accounts on one platform are supported.
+
+One video can have many planned posts within a brand. Production stage, experiment and cost belong to the video. Posted status belongs to the destination account. Each channel shows full costs for its matching projects. Use the unfiltered total to avoid counting shared expenses twice.
+
+**Backup & restore** exports the entire workspace. Restore replaces all brands after confirmation. Version 1 files open under My brand with YouTube and Instagram. Version 2 preserves account IDs. Keep a backup before changing browsers or file paths. Use one tab at a time. Social connections and automatic publishing are still pending.
+
+## Original single-brand pilot
 Download [CreatorTrail.html](CreatorTrail.html) using GitHub’s Download raw file button. Open the saved file in Chrome on your Mac. No account, server, dependency install or API key required.
 
 1. Select **Try examples** in an empty workspace or create a project.

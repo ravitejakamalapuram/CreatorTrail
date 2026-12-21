@@ -65,3 +65,16 @@ button{min-height:40px}input,textarea,dialog select{font-size:16px}
 main>header>button{white-space:nowrap}
 article small{font-size:9px}
 }
+@media(max-width:720px){
+  .focus h2,.focus p{max-width:90%}
+  .focus svg{width:30%}
+  .focus p{max-width:74%}
+  .panel header{gap:6px}
+  .panel header button{padding:7px}
+  article button{flex-shrink:0}
+}
+@media(max-width:380px){
+  nav button{font-size:12px;padding:6px 3px}
+  article .cover{display:none}
+  .focus h2{font-size:22px}
+}

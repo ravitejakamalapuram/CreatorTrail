@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {needsReview,outcomes,platforms} from '../src/studio'
+import {needsReview,outcomes,platforms,pending} from '../src/studio'
 import type {Channel,Workspace,Scope,Video} from '../src/studio'
 import {stages} from '../src/rules'
 
@@ -85,7 +85,8 @@ export function Create({data,scope,add}:{data:Workspace,scope:Scope,add:(p:Video
 export function Details({video:p,channels,brand,scope,update}:{
   video:Video,channels:Map<string,Channel>,brand:string,scope:Scope,update:(p:Video,message:string)=>void
 }){
-  const [confirming,confirm]=useState('')
+  const due=pending(p,scope.channel)
+  const [confirming,confirm]=useState(p.stage===3&&due.length===1?due[0]:'')
   return <>
     <small>{brand}</small><h2 id="dialog-title">{p.title}</h2>
     <p>{stages[p.stage]} · ₹{(p.cost/100).toLocaleString('en-IN')} total</p>
@@ -95,7 +96,7 @@ export function Details({video:p,channels,brand,scope,update}:{
       const posted=p.posted.includes(t)
       return <div className="destination" key={t}>
         <div>{describe(c)}<p>{posted?'Posted':p.stage===3?'Ready to post':'In production'}</p></div>
-        {p.stage===3&&(!scope.channel||scope.channel===t)&&p.decision==='Open'&&
+        {p.stage===3&&!confirming&&(!scope.channel||scope.channel===t)&&p.decision==='Open'&&
           <button onClick={()=>confirm(t)}>{posted?'Undo':'Log post'}</button>}
       </div>
     })}
@@ -111,7 +112,7 @@ export function Details({video:p,channels,brand,scope,update}:{
       {p.stage>0&&<button onClick={()=>update({...p,stage:p.stage-1},'Stage updated.')}>Back to {stages[p.stage-1]}</button>}
       <button className="primary" onClick={()=>update({...p,stage:p.stage+1},'Stage updated.')}>Move to {stages[p.stage+1]}</button>
     </header>}
-    {p.stage===3&&!p.posted.length&&<button onClick={()=>update({...p,stage:2},'Stage updated.')}>Back to production</button>}
+    {p.stage===3&&!confirming&&!p.posted.length&&<button onClick={()=>update({...p,stage:2},'Stage updated.')}>Back to production</button>}
     {p.test&&<><h3>Experiment</h3><p>{p.test}</p></>}
     {p.note&&<p>{p.decision} · {p.note}</p>}
     {needsReview(p)&&!confirming&&<form onSubmit={e=>{
