@@ -18,3 +18,15 @@ jobs:
           /tmp/pilot/bin/pip install playwright==1.51.0
           /tmp/pilot/bin/playwright install --with-deps chromium
           /tmp/pilot/bin/python test/smoke.py
+      - run: npm install --no-audit && npm run preview
+      - run: /tmp/pilot/bin/python test/studio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: studio
+          path: |
+            CreatorTrail-Studio.html
+            Today.png
+            Mobile.png
+            package-lock.json
+      - run: npm run build
