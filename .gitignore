@@ -1,0 +1,8 @@
+.env*
+!.env.example
+node_modules/
+.next/
+.venv/
+__pycache__/
+creatortrail-backup*.json
+.DS_Store
