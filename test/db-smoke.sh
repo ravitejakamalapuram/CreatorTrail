@@ -13,7 +13,7 @@ for attempt in {1..30}; do
   sleep 1
 done
 page=$(curl -fsS "$base/")
-grep -F 'Make the next thing count.' <<<"$page" > /dev/null
+grep -F 'CreatorTrail' <<<"$page" > /dev/null
 test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/api/health")" = 503
 if npm run worker; then echo 'Unexpected worker readiness before migration'; exit 1; fi
 npm run db:migrate

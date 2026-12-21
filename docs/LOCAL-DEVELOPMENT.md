@@ -1,13 +1,12 @@
 # CreatorTrail local application (M1.1)
 
-This is the start of the Next.js / PostgreSQL app. The offline pilot in the repository root still works separately. The app currently has a landing screen and a database readiness endpoint only. No authentication, user data entry, imports, OAuth, background jobs, third-party API calls, or hosting setup. Do not expose it online.
+The React Studio still saves creator data in browser storage. PostgreSQL is initialized for the next milestone but does not store Studio data yet. The standalone offline pilot still works separately. There is no authentication, server-side creator data entry or imports, OAuth, background jobs, or hosting setup. Do not expose the development server online.
 
 ## Run locally
 
 Use Node 24 and Docker Compose (or a local PostgreSQL database).
 
 ```sh
-cd app
 docker compose up -d --wait
 npm ci
 npm run db:migrate

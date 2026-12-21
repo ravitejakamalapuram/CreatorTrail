@@ -28,4 +28,4 @@ For the optional browser smoke test use a Python virtual environment with Playwr
     python test/smoke.py
 
 ## Delivery status
-M0 is the offline pilot. The [M1.1 local app foundation](app/README.md) starts the React shell, local database and migrations. Workspace authorization and a repeatable import of version 1 exports follow in M1.2. M2 introduces weekly review and memory. M3 proves read-only provider integrations. Further milestones depend on measured use and provider permission. No hosted deployment is configured.
+M0 is the offline pilot. M1 starts with the React Studio and [local PostgreSQL foundation](docs/LOCAL-DEVELOPMENT.md). Workspace authorization and a repeatable import of version 1 exports follow in M1.2. M2 introduces weekly review and memory. M3 proves read-only provider integrations. Further milestones depend on measured use and provider permission. No hosted deployment is configured.

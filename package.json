@@ -1,0 +1,31 @@
+{
+  "name": "creatortrail",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "preview": "node preview.mjs",
+    "test": "node --test test/*.test.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:migrate": "node db/migrate.mjs",
+    "worker": "node db/worker.mjs"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "pg": "8"
+  },
+  "devDependencies": {
+    "@types/node": "24",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "typescript": "5.9",
+    "esbuild": "0.27",
+    "@types/pg": "8"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
