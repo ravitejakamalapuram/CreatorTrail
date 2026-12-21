@@ -1,0 +1,22 @@
+import {restore} from './import.mjs'
+import assert from 'node:assert/strict'
+import pg from 'pg'
+import {randomUUID} from 'node:crypto'
+import {readFileSync} from 'node:fs'
+const db=new pg.Client({connectionString:process.env.DATABASE_URL})
+await db.connect()
+try {
+  await db.query(readFileSync('db/001.sql','utf8'))
+  const a=randomUUID(),b=randomUUID()
+  await db.query("INSERT INTO workspace VALUES ($1,'A'),($2,'B')",[a,b])
+  const p={id:'first',title:'Pilot',stage:3,targets:['YouTube','Instagram'],posted:['YouTube'],cost:143,test:'',decision:'Open',note:''}
+  const backup=(...projects)=>JSON.stringify({version:1,projects})
+  assert.equal(await restore(db,a,backup(p)),1)
+  assert.equal(await restore(db,a,backup(p)),0)
+  assert.equal(await restore(db,b,backup(p)),1)
+  await assert.rejects(restore(db,a,backup({...p,id:'second'},p)),{code:'23505'})
+  await assert.rejects(restore(db,randomUUID(),backup(p)),{code:'23503'})
+  assert.equal((await db.query('SELECT * FROM project WHERE workspace_id=$1',[a])).rowCount,1)
+  assert.equal((await db.query('SELECT * FROM destination WHERE workspace_id=$1 AND posted',[a])).rowCount,1)
+  console.log('Postgres import replay, foreign keys and rollback passed')
+} finally {await db.end()}

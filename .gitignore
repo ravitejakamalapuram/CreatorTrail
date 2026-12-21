@@ -6,3 +6,8 @@ node_modules/
 __pycache__/
 creatortrail-backup*.json
 .DS_Store
+
+CreatorTrail-Studio.html
+Today.png
+Mobile.png
+next-env.d.ts
