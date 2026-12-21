@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>CreatorTrail · Today</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:24px;background:#f6f6ef;color:#172f29;font:16px/1.5 system-ui}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{border-bottom:1px solid #cbd4ca;padding-bottom:20px}strong{font-size:22px;letter-spacing:-1px}
+strong:before{content:'◩';color:#177658;margin-right:9px}h1{font:normal clamp(40px,6vw,68px)/1 Georgia;margin:12px 0}
+h2,h3,p{margin:6px 0 12px}small,label{font-size:14px;color:#486058}small{display:block}
+button,input,select,textarea{font:inherit;padding:10px 14px;border:1px solid #c9d3ca;border-radius:10px;background:white;color:inherit}
+input:not([type=checkbox]),select,textarea{width:100%;margin:5px 0 14px}button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover{border-color:#177658}.primary{background:#145841;color:white;border-color:transparent}
+main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:26px;align-items:start}
+article,form,aside{padding:20px;background:white;border-radius:18px;border:1px solid #dde2d9;margin:12px 0;overflow-wrap:anywhere}
+aside{background:#153f35;color:white;padding:26px;margin:26px 0}aside small{color:#c7e2d8}
+#queue{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:20px}
+#queue article{background:#245346;border:0;margin:0;display:flex;flex-direction:column;align-items:start}
+#queue button{margin-top:auto;background:#dbf394}summary{cursor:pointer;font-weight:600}fieldset{border:none;margin:0 0 15px;padding:0}
+#notice{background:#ffe3bf;color:#632e00}dialog{border:none;border-radius:18px;width:min(460px,95vw)}dialog::backdrop{background:#1239}
+@media(max-width:760px){body{padding:14px}main{display:flex;flex-direction:column}form{order:-1;width:100%}section{width:100%}aside{padding:17px}nav{gap:6px}}
+</style>
+<header><strong>CreatorTrail</strong><nav><button id="sample">Try examples</button><button id="backup">Export</button><button id="restore">Restore</button><input hidden type="file" id="file" accept=".json"></nav></header>
+<div id="notice" role="alert"></div>
+<aside><small id="date"></small><h1>Today’s priorities</h1><div id="stats"></div><div id="queue"></div></aside>
+<main><section><h2>Project library</h2><div id="list"></div></section>
+<form id="create"><h2>New project</h2>
+<label>Working title<input name="title" maxlength="150" required placeholder="Give your next video a name"></label>
+<label>What are you testing?<textarea maxlength="500" name="test" placeholder="Does a question work as the opening?"></textarea></label>
+<fieldset><legend>Destinations</legend><label><input type="checkbox" checked name="target" value="YouTube">YouTube</label>
+<label><input type="checkbox" checked name="target" value="Instagram">Instagram</label></fieldset>
+<label>Production cost (₹)<input name="cost" type="number" min="0" max="100000000" step=".01" required value="0"></label>
+<button class="primary">Add project</button><p><small>Local browser only. Mark releases manually after publishing. Export before moving files or clearing browser data.</small></p></form></main>
+<dialog id="review"><form id="record"><h2>Review experiment</h2><p id="hypothesis"></p><label>Decision<select name="decision"></select></label><label>Evidence and next step<textarea required name="note" maxlength="500"></textarea></label><button class="primary">Save lesson</button> <button type="button" id="cancel">Cancel</button></form></dialog>
+<script>
+'use strict'
+/*APP*/
+</script></html>
