@@ -6,6 +6,7 @@ with sync_playwright() as pw:
     p.set_default_timeout(5000)
     p.goto(Path('CreatorTrail-Studio.html').resolve().as_uri())
     p.wait_for_selector('article')
+    assert not p.locator('input[type=file]').is_visible()
     p.screenshot(path='Today.png',full_page=True)
     p.set_viewport_size({'width':390,'height':844})
     p.screenshot(path='Mobile.png',full_page=True)

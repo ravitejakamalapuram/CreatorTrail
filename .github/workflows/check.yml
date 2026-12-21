@@ -16,7 +16,7 @@ jobs:
       - run: |
           python3 -m venv /tmp/pilot
           /tmp/pilot/bin/pip install playwright==1.51.0
-          /tmp/pilot/bin/playwright install --with-deps chromium
+          /tmp/pilot/bin/playwright install chromium
           /tmp/pilot/bin/python test/smoke.py
       - run: npm ci --no-audit && npm run preview
       - run: /tmp/pilot/bin/python test/studio.py
@@ -30,29 +30,24 @@ jobs:
             Mobile.png
             package-lock.json
       - run: npm run build
-  local-app:
+  database:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: ci-test
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 15
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-          cache: npm
-          cache-dependency-path: package-lock.json
-      - run: npm ci
-      - run: npm run typecheck && npm run build
-      - run: docker compose up -d --wait
-      - run: bash test/db-smoke.sh
+      - run: npm ci --no-audit && node db/check.mjs
         env:
-          DATABASE_URL: postgresql://creatortrail:creatortrail_local@127.0.0.1:54329/creatortrail
-      - name: Rehearse database backup and restore
-        run: |
-          docker compose exec -T db psql -v ON_ERROR_STOP=1 -U creatortrail -d creatortrail -c "INSERT INTO public.creatortrail_workspaces (id, name) VALUES ('aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa', 'Restore fixture');"
-          docker compose exec -T db pg_dump -U creatortrail -d creatortrail -Fc > /tmp/creatortrail-drill.dump
-          docker compose exec -T db createdb -U creatortrail creatortrail_restore
-          docker compose exec -T db pg_restore --exit-on-error -U creatortrail -d creatortrail_restore < /tmp/creatortrail-drill.dump
-          test "$(docker compose exec -T db psql -XAt -U creatortrail -d creatortrail_restore -c 'SELECT name FROM public.creatortrail_workspaces;')" = 'Restore fixture'
-          test "$(docker compose exec -T db psql -XAt -U creatortrail -d creatortrail_restore -c 'SELECT filename FROM public.creatortrail_migrations;')" = '001_workspaces.sql'
-      - if: always()
-        run: docker compose down --volumes
+          DATABASE_URL: postgres://postgres:ci-test@localhost:5432/postgres
+      - name: Verify backup restores all four tables
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash test/db-restore.sh "$POSTGRES_CONTAINER"
