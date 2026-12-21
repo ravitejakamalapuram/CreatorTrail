@@ -18,3 +18,32 @@ jobs:
           /tmp/pilot/bin/pip install playwright==1.51.0
           /tmp/pilot/bin/playwright install --with-deps chromium
           /tmp/pilot/bin/python test/smoke.py
+  local-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck && npm run build
+      - run: docker compose up -d --wait
+      - run: bash test/db-smoke.sh
+        env:
+          DATABASE_URL: postgresql://creatortrail:creatortrail_local@127.0.0.1:54329/creatortrail
+      - name: Rehearse database backup and restore
+        run: |
+          docker compose exec -T db psql -v ON_ERROR_STOP=1 -U creatortrail -d creatortrail -c "INSERT INTO public.creatortrail_workspaces (id, name) VALUES ('aaaaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa', 'Restore fixture');"
+          docker compose exec -T db pg_dump -U creatortrail -d creatortrail -Fc > /tmp/creatortrail-drill.dump
+          docker compose exec -T db createdb -U creatortrail creatortrail_restore
+          docker compose exec -T db pg_restore --exit-on-error -U creatortrail -d creatortrail_restore < /tmp/creatortrail-drill.dump
+          test "$(docker compose exec -T db psql -XAt -U creatortrail -d creatortrail_restore -c 'SELECT name FROM public.creatortrail_workspaces;')" = 'Restore fixture'
+          test "$(docker compose exec -T db psql -XAt -U creatortrail -d creatortrail_restore -c 'SELECT filename FROM public.creatortrail_migrations;')" = '001_workspaces.sql'
+      - if: always()
+        run: docker compose down --volumes
