@@ -29,3 +29,5 @@ dialog{width:min(450px,94%);color:inherit}dialog::backdrop{background:#0d2d2866}
 form>*{display:block;margin:14px 0}input:not([type=checkbox]),textarea,select{display:block;width:100%}
 @media(max-width:950px){.columns{grid-template-columns:1fr}.badge{display:none}.shell{grid-template-columns:180px minmax(0,1fr)}aside{padding:16px 7px}strong{font-size:18px}}
 @media(max-width:720px){.shell{display:block}aside,footer{display:flex;flex-flow:row wrap;gap:3px}aside small,aside svg{display:none}strong,footer{width:100%;margin-bottom:4px}aside button{width:auto;padding:7px;font-size:12px}footer button{font-weight:400}main{padding:18px 4%}h1{font-size:28px}small{font-size:9px}button{font-size:12px;padding:10px}section,.focus{padding:17px}.columns{gap:12px;margin:18px 0}.focus h2{font-size:24px}.focus svg{width:35%}.summary div{margin:0}.summary p{display:inline-block;margin:5px 12px 0 0;font-size:13px}.summary b{font-size:20px}.cover{width:48px}article{gap:9px;font-size:13px}article button{min-width:0;padding:8px}.panel h3{font-size:17px}}
+
+input[hidden]{display:none}

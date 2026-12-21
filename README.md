@@ -31,7 +31,7 @@ For the optional browser smoke test use a Python virtual environment with Playwr
 M0 is the offline pilot. M1 starts with the React shell, local database, workspace boundaries and a repeatable import of version 1 exports. M2 introduces weekly review and memory. M3 proves read-only provider integrations. Further milestones depend on measured use and provider permission. No hosted deployment is configured.
 
 ## M1 Studio preview
-The React dashboard runs locally. Use Node 24. Run npm install, then npm run dev and visit http://127.0.0.1:3000. Run npm run preview for the self-contained CreatorTrail-Studio.html. The same preview and desktop and phone captures are in the studio artifact from Actions. Select Start empty before adding personal work, or import a v1 JSON file. Import replaces the studio copy after confirmation. The original pilot storage is untouched. Export before switching browsers, file paths or ports. No external publishing occurs.
+The React dashboard runs locally. Use Node 24. Run npm ci, then npm run dev and visit http://127.0.0.1:3000. Run npm run preview for the self-contained CreatorTrail-Studio.html. The same preview and desktop and phone captures are in the studio artifact from Actions. Select Start empty before adding personal work, or import a v1 JSON file. Import replaces the studio copy after confirmation. The original pilot storage is untouched. Export before switching browsers, file paths or ports. No external publishing occurs.
 
 The PostgreSQL foundation is separate from the browser store. To exercise the operator import on a Mac with Docker Compose, set POSTGRES_PASSWORD to a unique local value and DATABASE_URL to the matching local postgres connection string. Keep both out of Git. Then run:
 
