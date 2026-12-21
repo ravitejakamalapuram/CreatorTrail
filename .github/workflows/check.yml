@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: node --test test/rules.test.mjs && node build.mjs
+      - run: node --test test/*.test.mjs && node build.mjs
       - run: git diff --exit-code CreatorTrail.html
       - run: |
           python3 -m venv /tmp/pilot
@@ -28,6 +28,8 @@ jobs:
             CreatorTrail-Studio.html
             Today.png
             Mobile.png
+            Channel.png
+            Project.png
             package-lock.json
       - run: npm run build
   database:
