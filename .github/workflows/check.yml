@@ -50,3 +50,7 @@ jobs:
       - run: npm ci --no-audit && node db/check.mjs
         env:
           DATABASE_URL: postgres://postgres:ci-test@localhost:5432/postgres
+      - name: Verify backup restores all six tables
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: bash test/db-restore.sh "$POSTGRES_CONTAINER"

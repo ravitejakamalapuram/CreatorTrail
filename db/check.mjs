@@ -24,11 +24,20 @@ try {
   await assert.rejects(restore(db,randomUUID(),backup(p)),{code:'23503'})
   assert.equal((await db.query('SELECT * FROM project WHERE workspace_id=$1',[a])).rowCount,1)
   assert.equal((await db.query('SELECT * FROM destination WHERE workspace_id=$1 AND posted',[a])).rowCount,1)
-  const multi={version:2,brands:[{id:'m',name:'Mythology'},{id:'s',name:'Science'}],
+  const multi={version:2,brands:[{id:'m',name:'Mythology'},{id:'s',name:'Science'},{id:'empty',name:'Empty brand'}],
     channels:['one','two','three'].map(id=>({id,name:id,brand:id==='three'?'s':'m',platform:'YouTube'})),
     projects:[{...p,id:'multi',brand:'m',targets:['one','two'],posted:['two']}]}
   assert.equal(await restore(db,a,JSON.stringify(multi)),1)
-  assert.equal((await db.query("SELECT * FROM destination WHERE workspace_id=$1 AND project_id='multi'",[a])).rowCount,2)
+  const destinations=await db.query("SELECT channel_id,posted FROM destination WHERE workspace_id=$1 AND project_id='multi' ORDER BY channel_id",[a])
+  assert.deepEqual(destinations.rows,[{channel_id:'one',posted:false},{channel_id:'two',posted:true}])
+  const accounts=await db.query("SELECT id,platform FROM channel WHERE workspace_id=$1 AND brand_id='m' ORDER BY id",[a])
+  assert.deepEqual(accounts.rows,[{id:'one',platform:'YouTube'},{id:'two',platform:'YouTube'}])
+  const project=await db.query("SELECT id,brand_id,cost_paise FROM project WHERE workspace_id=$1 AND id='multi'",[a])
+  assert.deepEqual(project.rows,[{id:'multi',brand_id:'m',cost_paise:String(p.cost)}])
+  const emptyBrand=await db.query("SELECT id FROM brand WHERE workspace_id=$1 AND id='empty'",[a])
+  assert.deepEqual(emptyBrand.rows,[{id:'empty'}])
+  assert.equal((await db.query("SELECT id FROM project WHERE workspace_id=$1 AND brand_id='empty'",[a])).rowCount,0)
+  assert.equal((await db.query("SELECT id FROM channel WHERE workspace_id=$1 AND brand_id='empty'",[a])).rowCount,0)
   await assert.rejects(db.query("UPDATE destination SET channel_id='three' WHERE workspace_id=$1 AND channel_id='one'",[a]),{code:'23503'})
   console.log('Postgres import replay, foreign keys and rollback passed')
 } finally {await db.end()}

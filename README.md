@@ -55,3 +55,14 @@ The PostgreSQL foundation is separate from the browser store. To exercise the op
     node db/import.mjs backup.json WORKSPACE_UUID --commit
 
 Replace WORKSPACE_UUID with the returned ID. A byte-identical backup imports once per workspace. A changed file containing an existing ID rolls back the entire import. Keep the source backup. Access control, worker processes, goal tracking and two-way database sync are pending. Do not expose the local service publicly.
+
+## Verify a database backup
+
+Only restore trusted backups into a fresh database. Keep dumps outside Git and encrypt real backups at rest. With the local Compose database running:
+
+    umask 077
+    docker compose exec -T db pg_dump -U postgres -d creatortrail -Fc > "$HOME/creatortrail-local.dump"
+    docker compose exec -T db createdb -U postgres creatortrail_restore
+    docker compose exec -T db pg_restore --exit-on-error -U postgres -d creatortrail_restore < "$HOME/creatortrail-local.dump"
+
+Inspect restored workspaces and project counts before adopting the restored database. CI checks that an isolated restore reproduces all six tables, including distinct accounts on the same platform, independently logged destinations, and an empty brand.
