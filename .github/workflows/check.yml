@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: node --test test/rules.test.mjs && node build.mjs
+      - run: node --test test/*.test.mjs && node build.mjs
       - run: git diff --exit-code CreatorTrail.html
       - run: |
           python3 -m venv /tmp/pilot
@@ -28,8 +28,11 @@ jobs:
             CreatorTrail-Studio.html
             Today.png
             Mobile.png
+            Channel.png
+            Project.png
             package-lock.json
       - run: npm run build
+        if: always()
   database:
     runs-on: ubuntu-24.04
     services:
@@ -47,7 +50,7 @@ jobs:
       - run: npm ci --no-audit && node db/check.mjs
         env:
           DATABASE_URL: postgres://postgres:ci-test@localhost:5432/postgres
-      - name: Verify backup restores all four tables
+      - name: Verify backup restores all six tables
         env:
           POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
         run: bash test/db-restore.sh "$POSTGRES_CONTAINER"
